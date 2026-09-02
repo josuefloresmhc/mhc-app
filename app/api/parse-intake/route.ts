@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
 import { CORE_FIELDS } from "@/lib/coreFields";
 import { getIndustry } from "@/lib/industries";
+import { getAccessState } from "@/lib/auth";
 
 // Run on the Node.js runtime (the Anthropic SDK needs it).
 export const runtime = "nodejs";
@@ -51,6 +52,14 @@ function parseResult(text: string) {
 }
 
 export async function POST(req: Request) {
+  const { active } = await getAccessState();
+  if (!active) {
+    return NextResponse.json(
+      { error: "Your 7-day access has ended. Purchase access again to continue." },
+      { status: 401 },
+    );
+  }
+
   if (!process.env.ANTHROPIC_API_KEY) {
     return NextResponse.json(
       { error: "Server is missing ANTHROPIC_API_KEY. Add it and try again." },

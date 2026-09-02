@@ -192,6 +192,11 @@ export default function Home() {
 
   return (
     <main className="container">
+      <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 8 }}>
+        <a href="/api/signout" className="signout-link">
+          Sign out
+        </a>
+      </div>
       <div className="header">
         <h1>Midnight Hour Content Generator</h1>
         <p>

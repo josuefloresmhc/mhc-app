@@ -467,3 +467,77 @@ button.generate.secondary:disabled {
     font-size: 1.05rem;
   }
 }
+
+/* ---- Email sign-in on the landing page + sign-out on the tool ---- */
+.landing-signin {
+  margin-top: 20px;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #2d57e5;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.access-login {
+  margin-top: 16px;
+  text-align: left;
+  max-width: 340px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.access-login form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.access-login label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.access-login input {
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 1px solid #c7cad2;
+  border-radius: 8px;
+}
+
+.access-login button[type="submit"] {
+  padding: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #2d57e5;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.access-login button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.access-login-notice {
+  color: #141516;
+  font-size: 0.9rem;
+  margin: 4px 0 0;
+}
+
+.access-login-error {
+  color: #b42318;
+  font-size: 0.9rem;
+  margin: 4px 0 0;
+}
+
+.signout-link {
+  color: #2d57e5;
+  font-size: 0.9rem;
+  text-decoration: underline;
+}
