@@ -20,14 +20,14 @@ Two audiences, same tool:
 4. **Approve** — every hook and CTA has a checkbox (all checked by default). The user unchecks whatever they don't want before moving forward, a real approval step, not a black box.
 5. **Scripts** — clicking "Generate Scripts" turns the approved hooks/CTAs into exactly 30 full video scripts, balanced across five proven content frameworks (Promo, Educational/Mindset, Proof/Testimonial, Authority/Personal Story, Engagement/Shareable), each script starting with an approved hook and ending with an approved CTA.
 
-Everything is generated fresh each time. **No database, no saved history** — it's a stateless tool by design (matches the "no database for V1" rule from the BSR cohort).
+Generated content (avatar, hooks, CTAs, scripts) is still produced fresh each time and is **not yet saved** — there is no generation history. There *is* now a database (Neon Postgres), but only for **access control**: it stores which customer email has paid and when their 7 days expire. Saving generated content per customer is a planned next step (see roadmap), and this database is the foundation for it.
 
 ## The business model
 
 - Landing page at `/` explains the tool and has one button: "Get 7-Day Access — $7."
 - Clicking it goes straight to Stripe Checkout (no account/signup on the app's side), Stripe collects payment and email.
-- On successful payment, a signed cookie grants 7 days of unlimited access to the actual tool at `/app`.
-- No login, no password, no user accounts anywhere. Access is purely "do you have a valid, unexpired cookie."
+- On successful payment, access is recorded in the database against the customer's **email** (captured by Stripe), expiring at purchase time + 7 days. This is written by a Stripe webhook (authoritative, fires even if the customer closes the tab) and by the post-checkout redirect (fast path for the paying device).
+- **Access is tied to the customer, not the browser, so it works on any device.** The just-paid device is signed in automatically; to reach the tool on another device (or after signing out), the customer enters their email and a **6-digit code** emailed to them — passwordless sign-in, still no password and no separate account signup. Every load of `/app` and every generation request checks the database server-side, so access is correct across devices and ends exactly when the stored 7-day expiry passes.
 - Currently running in **Stripe test mode** — not yet charging real money.
 
 ## Brand identity (locked, now correctly applied in the app)
@@ -38,11 +38,11 @@ Everything is generated fresh each time. **No database, no saved history** — i
 
 ## Tech, briefly
 
-Next.js (React/TypeScript), deployed on Vercel via GitHub auto-deploy, Anthropic Claude API for all generation. Live at `mhc-content-system.vercel.app`. No database, no external services besides Anthropic and Stripe.
+Next.js (React/TypeScript), deployed on Vercel via GitHub auto-deploy, Anthropic Claude API for all generation. Live at `www.mhcscripts.com` (also aliased at `mhc-content-system.vercel.app`). External services: **Anthropic** (generation), **Stripe** (payment + checkout email), **Neon Postgres** (access records), and **Resend** (sending the 6-digit sign-in codes). Access is a signed session cookie that carries only the customer's email; the database is the source of truth for whether that email currently has access. Required env vars: `ANTHROPIC_API_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `DATABASE_URL`, `RESEND_API_KEY`, `EMAIL_FROM`, `ACCESS_TOKEN_SECRET` (see `.env.local.example`; schema in `db/schema.sql`).
 
 ## Where it stands in its own roadmap
 
-V1 (10-field form → avatar + hooks) → V2 (paste-box auto-fill) → V3 (script generation) are **done**. V4 (saved client profiles, needs a real database) and V5 (white-label for other agency owners) are **not started**.
+V1 (10-field form → avatar + hooks) → V2 (paste-box auto-fill) → V3 (script generation) are **done**. The email-based, database-backed access system is now also in place (Neon Postgres + passwordless email sign-in), which was the prerequisite for V4. V4 (saved client profiles / per-customer generation history) is **not started**, but the database foundation it needs now exists. V5 (white-label for other agency owners) is **not started**.
 
 ## Why this matters for the Lead Magnet / Lead Gen chat specifically
 
