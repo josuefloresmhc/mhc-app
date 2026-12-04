@@ -55,6 +55,8 @@ export default function Home() {
   const [approvedHooks, setApprovedHooks] = useState<Set<number>>(new Set());
   const [approvedCtas, setApprovedCtas] = useState<Set<number>>(new Set());
 
+  const [scriptCount, setScriptCount] = useState(3);
+  const [durationSeconds, setDurationSeconds] = useState(30);
   const [scriptsLoading, setScriptsLoading] = useState(false);
   const [scriptsError, setScriptsError] = useState("");
   const [scripts, setScripts] = useState<Script[] | null>(null);
@@ -166,6 +168,10 @@ export default function Home() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          scriptCount,
+          durationSeconds,
+          businessContext: form,
+          customerProfile: result.avatar,
           businessName: form.businessName,
           offer: form.offer,
           industry: form.industry,
@@ -198,12 +204,11 @@ export default function Home() {
         </a>
       </div>
       <div className="header">
-        <h1>Midnight Hour Content Generator</h1>
+        <h1>MHC Scripts</h1>
         <p>
-          Paste or fill in the answers below and we&apos;ll figure out who
-          your customer is, give you words that grab attention and words
-          that get people to buy, then turn the ones you approve into a
-          full set of video scripts.
+          Start with your business. Using the Midnight Method™, we&apos;ll build
+          your ideal customer profile, opening lines and calls to action.
+          Choose the ones you like, then customize your scripts.
         </p>
       </div>
 
@@ -323,7 +328,7 @@ export default function Home() {
         </div>
 
         <button className="generate" type="submit" disabled={loading}>
-          {loading ? "Generating…" : "Generate"}
+          {loading ? "Generating…" : "Build My Content Strategy"}
         </button>
       </form>
 
@@ -348,7 +353,7 @@ export default function Home() {
           <div className="card">
             <h2>Opening Lines</h2>
             <p className="approval-hint">
-              Uncheck anything you don&apos;t want carried into the scripts.
+              Keep the opening lines you want to use in your scripts.
             </p>
             <ul className="approval-list">
               {result.hooks.map((hook, i) => (
@@ -369,7 +374,7 @@ export default function Home() {
           <div className="card">
             <h2>Closing Lines</h2>
             <p className="approval-hint">
-              Uncheck anything you don&apos;t want carried into the scripts.
+              Keep the calls to action you want to use in your scripts.
             </p>
             <ul className="approval-list">
               {result.ctas.map((cta, i) => (
@@ -387,6 +392,20 @@ export default function Home() {
             </ul>
           </div>
 
+          <div className="card">
+            <h2>Customize your scripts</h2>
+            <div className="field">
+              <label htmlFor="script-count">Number of scripts: {scriptCount}</label>
+              <input id="script-count" type="range" min={1} max={5} step={1} value={scriptCount} onChange={(e) => setScriptCount(Number(e.target.value))} disabled={scriptsLoading} style={{ accentColor: "#2d57e5", padding: 0 }} />
+              <div style={{ display: "flex", justifyContent: "space-between" }}><span>1</span><span>5</span></div>
+            </div>
+            <div className="field">
+              <label htmlFor="duration-seconds">Target video length: {durationSeconds} seconds</label>
+              <input id="duration-seconds" type="range" min={15} max={90} step={15} value={durationSeconds} onChange={(e) => setDurationSeconds(Number(e.target.value))} disabled={scriptsLoading} style={{ accentColor: "#2d57e5", padding: 0 }} />
+              <div style={{ display: "flex", justifyContent: "space-between" }}><span>15s</span><span>90s</span></div>
+              <p className="approval-hint">Actual recording time depends on your speaking pace.</p>
+            </div>
+          </div>
           <button
             className="generate"
             type="button"
@@ -395,9 +414,7 @@ export default function Home() {
           >
             {scriptsLoading
               ? "Writing scripts…"
-              : `Generate Scripts from ${approvedHooks.size} Opening Line${
-                  approvedHooks.size === 1 ? "" : "s"
-                } + ${approvedCtas.size} Closing Line${approvedCtas.size === 1 ? "" : "s"}`}
+              : `Generate ${scriptCount} ${scriptCount === 1 ? "Script" : "Scripts"}`}
           </button>
           {!canGenerateScripts && (
             <p className="approval-hint" style={{ marginTop: 8 }}>
