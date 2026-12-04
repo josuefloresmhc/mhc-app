@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Midnight Hour Content Generator",
+  title: "MHC Scripts | The Midnight Method™",
   description:
-    "Turn your business answers into your ideal customer, words that grab attention, words that get people to buy, and a full set of video scripts.",
+    "Create personalized video scripts with Midnight Hour Creative's proprietary Midnight Method™. Choose your script quantity and video length.",
 };
 
 export const viewport: Viewport = {
