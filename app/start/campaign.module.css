@@ -1,0 +1,41 @@
+.campaign {
+  min-height: 100vh;
+  padding: 40px 20px 56px;
+  background: #f0f1f5;
+  color: #141516;
+}
+.wrap { max-width: 860px; margin: 0 auto; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 28px; }
+.brand a { text-decoration: none; color: #141516; font-weight: 750; }
+.brand .signin { color: #2d57e5; font-size: .85rem; font-weight: 600; }
+.hero { background: #fff; border: 1px solid #e0e3ea; border-radius: 20px; padding: clamp(24px, 5vw, 48px); margin-bottom: 16px; }
+.eyebrow { color: #2d57e5; font-size: .75rem; letter-spacing: .09em; font-weight: 750; margin: 0 0 12px; }
+.hero h1 { font-size: clamp(2.05rem, 5vw, 3.4rem); line-height: 1.08; letter-spacing: -.035em; margin: 0 0 16px; max-width: 650px; }
+.hero .lead { font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.6; color: #50535b; max-width: 600px; margin: 0 0 24px; }
+.cta { display: inline-flex; align-items: center; justify-content: center; background: #2d57e5; color: white; padding: 15px 24px; border-radius: 10px; font-weight: 700; text-decoration: none; }
+.cta:hover { background: #2446b8; }
+.micro { font-size: .85rem; color: #626773; margin: 10px 0 0; }
+.panel { border: 1px solid #e0e3ea; background: #fff; border-radius: 16px; padding: clamp(20px, 4vw, 30px); margin-bottom: 16px; }
+.panel h2 { font-size: clamp(1.35rem, 3vw, 1.75rem); letter-spacing: -.025em; line-height: 1.2; margin: 0 0 12px; }
+.panel > p { line-height: 1.6; margin: 0 0 16px; color: #50535b; }
+.panel > p:last-child { margin-bottom: 0; }
+.steps { list-style: none; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 0; margin: 0 0 16px; gap: 12px; }
+.steps li { border: 1px solid #e0e3ea; background: #fff; border-radius: 14px; padding: 20px; }
+.steps h3 { font-size: 1.05rem; margin: 8px 0 5px; }
+.steps p { font-size: .94rem; color: #50535b; margin: 0; line-height: 1.5; }
+.number { color: #2d57e5; font-weight: 750; font-size: .8rem; }
+.example { background: #f7f8fc; border: 1px solid #e0e3ea; border-radius: 12px; padding: 18px; }
+.example p { line-height: 1.6; margin: 0 0 14px; }
+.example p:last-child { margin-bottom: 0; }
+.example strong { display: block; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: #2d57e5; margin-bottom: 5px; }
+.offer { text-align: center; }
+.offer .price { display: block; font-size: 2.65rem; font-weight: 800; letter-spacing: -.04em; margin: 0 0 8px; color: #141516; }
+.secondary { color: #2d57e5; font-weight: 700; text-underline-offset: 3px; }
+.footer { text-align: center; color: #626773; font-size: .8rem; }
+@media(max-width:600px) {
+  .campaign { padding: 24px 14px 32px; }
+  .brand { margin-bottom: 18px; }
+  .steps { grid-template-columns: 1fr; gap: 10px; }
+  .steps li { padding: 16px; }
+  .cta { display: flex; width: 100%; }
+}
