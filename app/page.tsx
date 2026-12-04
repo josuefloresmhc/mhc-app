@@ -42,7 +42,7 @@ export default async function LandingPage({
         <p style={{ color: "#2d57e5", fontSize: "0.8rem", fontWeight: 700, letterSpacing: "0.06em", marginBottom: 12 }}>POWERED BY THE MIDNIGHT METHOD™</p>
         <h1>Stop wondering what to post.</h1>
         <p>
-          Get 30 ready-to-film video scripts tailored to your business using
+          Create ready-to-film video scripts tailored to your business using
           the proprietary content framework developed by Midnight Hour Creative.
         </p>
         <div style={{ textAlign: "left", marginBottom: 24 }}>
@@ -51,7 +51,7 @@ export default async function LandingPage({
             <li>Identify your ideal customer.</li>
             <li>Get 10 opening lines tailored to your audience.</li>
             <li>Choose your hooks and calls to action.</li>
-            <li>Generate 30 scripts across five content categories.</li>
+            <li>Choose 1–5 scripts per generation, with video lengths from 15 to 90 seconds.</li>
           </ul>
         </div>
         {notice && <p className="landing-notice">{notice}</p>}
