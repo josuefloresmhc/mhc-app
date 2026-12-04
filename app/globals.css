@@ -468,6 +468,135 @@ button.generate.secondary:disabled {
   }
 }
 
+
+/* Landing page cards: scoped to the public homepage. */
+.landing-content {
+  width: 100%;
+  max-width: 760px;
+}
+.landing {
+  align-items: flex-start;
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+.landing-hero {
+  max-width: 600px;
+  margin: 0 auto 28px;
+}
+.landing-content .landing-eyebrow {
+  color: #2d57e5;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  margin: 0 0 12px;
+}
+.landing-hero > p:last-child {
+  margin-bottom: 0;
+}
+.landing-benefits {
+  text-align: left;
+  margin-bottom: 20px;
+}
+.landing-benefits h2 {
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  text-align: center;
+}
+.landing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.landing-tile,
+.landing-panel {
+  background: #fff;
+  border: 1px solid #e0e3ea;
+  border-radius: 14px;
+  padding: 20px;
+  overflow-wrap: break-word;
+}
+.landing-tile {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.landing-tile-number {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: #edf1ff;
+  color: #2d57e5;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.landing-tile h3 {
+  font-size: 1rem;
+  line-height: 1.35;
+  margin: 0 0 5px;
+}
+.landing-content .landing-tile p {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  margin: 0;
+}
+.landing-offer {
+  text-align: center;
+  margin-bottom: 20px;
+  padding: 24px;
+}
+.landing-offer .cta-button {
+  width: 100%;
+  max-width: 400px;
+}
+.landing-content .landing-offer .landing-notice {
+  font-size: 0.95rem;
+  margin: 0 0 16px;
+}
+.landing-method {
+  text-align: left;
+  padding: 24px;
+}
+.landing-method h2 {
+  font-size: 1.35rem;
+  margin: 0 0 12px;
+}
+.landing-content .landing-method p {
+  font-size: 1rem;
+  line-height: 1.65;
+  margin: 0 0 14px;
+}
+.landing-content .landing-method p:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 640px) {
+  .landing {
+    padding: 28px 16px 32px;
+  }
+  .landing-hero {
+    margin-bottom: 24px;
+  }
+  .landing-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .landing-tile,
+  .landing-panel {
+    padding: 16px;
+    border-radius: 12px;
+  }
+  .landing-benefits h2 {
+    font-size: 1.1rem;
+  }
+}
+
 /* ---- Email sign-in on the landing page + sign-out on the tool ---- */
 .landing-signin {
   margin-top: 20px;
