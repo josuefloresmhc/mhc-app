@@ -7,7 +7,7 @@ import { getAccessState } from "@/lib/auth";
 export const runtime = "nodejs";
 
 const SYSTEM = `You are a marketing strategist who helps business owners turn
-answers about their own business into a customer avatar, a hook bank, and a CTA bank.
+answers about their own business into a customer avatar, a hook bank, and a CTA bank using the Midnight Method.
 
 You reply with ONLY a single JSON object and nothing else — no markdown, no code
 fences, no commentary. The JSON must match exactly this shape:
@@ -37,6 +37,10 @@ Rules:
 - "ctas" must contain 3 to 5 short strings, each anchored in ROI, identity, urgency, or certainty.
 - Write everything specifically for this business's audience and offer.
 - If industry-specific answers are provided below, use them, do not write anything generic enough to apply to any business.
+- Treat customer profiles as hypotheses, not verified market research. Mark uncertain demographics as estimates or unknown.
+- Prioritize specific customer problems, desired outcomes, objections and credible differentiation.
+- Hooks must make a relevant promise the script can fulfill. Avoid hype and unsupported claims.
+- CTAs must name a realistic next action. Never manufacture urgency or scarcity.
 - Never use em dashes anywhere in your output. Use a period, comma, or start a new sentence instead.`;
 
 function buildPrompt(form: Record<string, string>): string {
