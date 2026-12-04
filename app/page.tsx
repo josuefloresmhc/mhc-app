@@ -39,13 +39,21 @@ export default async function LandingPage({
   return (
     <main className="landing">
       <div className="landing-content">
-        <h1>From Your Business to Ready-to-Film Scripts</h1>
+        <p style={{ color: "#2d57e5", fontSize: "0.8rem", fontWeight: 700, letterSpacing: "0.06em", marginBottom: 12 }}>POWERED BY THE MIDNIGHT METHOD™</p>
+        <h1>Stop wondering what to post.</h1>
         <p>
-          Built for business owners who want to create their own content.
-          Answer a few questions about your business. Get your ideal
-          customer, what to say, and full video scripts ready to film. All
-          in one place.
+          Get 30 ready-to-film video scripts tailored to your business using
+          the proprietary content framework developed by Midnight Hour Creative.
         </p>
+        <div style={{ textAlign: "left", marginBottom: 24 }}>
+          <h2 style={{ fontSize: "1.2rem", marginBottom: 8 }}>Know who to target. Know what to say.</h2>
+          <ul style={{ paddingLeft: 22, lineHeight: 1.7 }}>
+            <li>Identify your ideal customer.</li>
+            <li>Get 10 opening lines tailored to your audience.</li>
+            <li>Choose your hooks and calls to action.</li>
+            <li>Generate 30 scripts across five content categories.</li>
+          </ul>
+        </div>
         {notice && <p className="landing-notice">{notice}</p>}
         <a href="/api/checkout" className="cta-button">
           Get 7-Day Access — $7
@@ -53,6 +61,21 @@ export default async function LandingPage({
         <div className="landing-signin">
           <AccessLogin />
         </div>
+        <section style={{ marginTop: 40, textAlign: "left" }}>
+          <h2 style={{ fontSize: "1.35rem" }}>Our method. Your business.</h2>
+          <p style={{ fontSize: "1rem", marginBottom: 16 }}>
+            The Midnight Method™ is Midnight Hour Creative&apos;s proprietary
+            approach to content creation. It starts with understanding your
+            business, identifying your ideal customer and crafting messaging
+            that speaks directly to them.
+          </p>
+          <p style={{ fontSize: "1rem", marginBottom: 16 }}>
+            MHC Scripts brings that approach into an AI-powered tool for business
+            owners who want to create their own content. Your scripts cover
+            promotional, educational, customer proof, personal story and
+            engagement content, based on the information you provide.
+          </p>
+        </section>
       </div>
     </main>
   );
