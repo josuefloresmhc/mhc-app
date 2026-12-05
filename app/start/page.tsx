@@ -23,10 +23,10 @@ export default function CampaignPage() {
         </header>
         <section className={styles.hero}>
           <p className={styles.eyebrow}>FOR BUSINESS OWNERS · POWERED BY THE MIDNIGHT METHOD™</p>
-          <h1>Know your business. Not what to post?</h1>
+          <h1>Know exactly what to say in your next video.</h1>
           <p className={styles.lead}>
-            You know your product. You know your customers. But figuring out what to say on camera is another job.
-            Create personalized, ready-to-film video scripts for your business without hiring a content team.
+            Get personalized video scripts built around your business, your customers and what you sell,
+            using Midnight Hour Creative&apos;s proprietary content framework.
           </p>
           <a className={styles.cta} href="/api/checkout">Get 7-Day Access — $7</a>
           <p className={styles.micro}>One-time payment. No monthly subscription.</p>
