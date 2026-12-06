@@ -1,4 +1,5 @@
 import AccessLogin from "./components/AccessLogin";
+import MethodPreview from "./components/MethodPreview";
 
 type SearchParams = { [key: string]: string | string[] | undefined };
 
@@ -36,16 +37,10 @@ export default async function LandingPage({
 }) {
   const notice = getNotice(await searchParams);
 
-  const benefits = [
-    { title: "Know your audience", description: "Identify your ideal customer." },
-    { title: "Find the right opening", description: "Get 10 opening lines tailored to your audience." },
-    { title: "Make it your own", description: "Choose your hooks and calls to action." },
-    { title: "Get ready to film", description: "Choose 1–5 scripts per generation, with video lengths from 15 to 90 seconds." },
-  ];
-
   return (
-    <main className="landing">
+    <main className="landing method-landing">
       <div className="landing-content">
+        <div className="method-brandbar"><span className="method-brand">MHC<span>Scripts</span></span><a href="#access">Get access <span aria-hidden="true">↗</span></a></div>
         <header className="landing-hero">
           <p className="landing-eyebrow">POWERED BY THE MIDNIGHT METHOD™</p>
           <h1>Stop wondering what to post.</h1>
@@ -53,22 +48,10 @@ export default async function LandingPage({
             Create ready-to-film video scripts tailored to your business using
             the proprietary content framework developed by Midnight Hour Creative.
           </p>
+          <a className="cta-button hero-cta" href="/api/checkout">Get 7-Day Access — $7</a>
         </header>
-        <section className="landing-benefits" aria-labelledby="benefits-heading">
-          <h2 id="benefits-heading">Know who to target. Know what to say.</h2>
-          <ul className="landing-grid">
-            {benefits.map((benefit, i) => (
-              <li className="landing-tile" key={benefit.title}>
-                <span className="landing-tile-number" aria-hidden="true">0{i + 1}</span>
-                <div>
-                  <h3>{benefit.title}</h3>
-                  <p>{benefit.description}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-        <section className="landing-panel landing-offer" aria-label="Get access">
+        <MethodPreview />
+        <section id="access" className="landing-panel landing-offer" aria-label="Get access">
           {notice && <p className="landing-notice">{notice}</p>}
           <a href="/api/checkout" className="cta-button">
             Get 7-Day Access — $7
