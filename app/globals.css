@@ -670,3 +670,32 @@ button.generate.secondary:disabled {
   font-size: 0.9rem;
   text-decoration: underline;
 }
+
+/* Public homepage redesign only; authenticated tool styles are unchanged. */
+.method-landing { background: #f4f5f8; padding: 24px 24px 64px; }
+.method-landing .landing-content { max-width: 1000px; }
+.method-brandbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0 24px; border-bottom: 1px solid #dfe3eb; text-align: left; }
+.method-brand { font-weight: 850; letter-spacing: -.06em; font-size: 1.3rem; }
+.method-brand span { color: #2d57e5; margin-left: 4px; }
+.method-brandbar a { color: #141516; font-weight: 650; font-size: .86rem; text-decoration: none; }
+.method-brandbar a:hover { color: #2d57e5; }
+.method-landing .landing-hero { max-width: 800px; margin: 0 auto 48px; padding: 56px 0 6px; }
+.method-landing .landing-hero h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 1.04; letter-spacing: -.065em; font-weight: 800; margin: 0 auto 20px; }
+.method-landing .landing-hero > p:not(.landing-eyebrow) { max-width: 600px; margin: 0 auto 24px; }
+.method-landing .hero-cta { margin-top: 0; }
+.method-landing .cta-button { transition: background .2s ease, transform .2s ease; }
+.method-landing .cta-button:hover { transform: translateY(-1px); }
+.method-landing .landing-offer { scroll-margin-top: 24px; padding: 30px; }
+.method-landing .landing-method { border: 0; background: transparent; padding: 24px 0 0; border-top: 1px solid #dfe3eb; }
+.method-landing .landing-method h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.04em; }
+.method-landing a:focus-visible { outline: 3px solid #2d57e5; outline-offset: 4px; }
+@media (max-width: 640px) {
+  .method-landing { padding: 16px 16px 32px; }
+  .method-brandbar { padding: 8px 0 16px; }
+  .method-landing .landing-hero { padding: 36px 0 0; margin-bottom: 36px; }
+  .method-landing .landing-offer { padding: 20px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .method-landing .cta-button { transition: none; }
+  .method-landing .cta-button:hover { transform: none; }
+}
